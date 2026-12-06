@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-06T13:38:28.233Z",
+ "updated": "2026-12-06T13:51:27.591Z",
  "chainId": 1,
  "token": "0x4504570d25b710942BeE78b7Ff5720950c1FC02D",
  "minter": "0xfb5C61274a3A7dA83CcDD88DdEC914438244E2c9",
@@ -350,7 +350,7 @@
   },
   {
    "id": 48,
-   "owner": "0x9379304ddb2d837ce1cbc6ad2d980c37c415d0c1",
+   "owner": "0x1c04f3aa62691d112e89d15df014d9d2cbba09c9",
    "clock": "Foucault Pendulum",
    "place": "Prairie Terrace",
    "rendered": true
@@ -1364,21 +1364,16 @@
    "avatar": ""
   },
   {
-   "address": "0x9379304ddb2d837ce1cbc6ad2d980c37c415d0c1",
+   "address": "0x1c04f3aa62691d112e89d15df014d9d2cbba09c9",
    "ids": [
     48
    ],
    "count": 1,
-   "name": "Rugachi (Self6967)",
+   "name": "",
    "x": "",
    "ens": "",
    "artist": false,
-   "honorary": {
-    "id": "self6967",
-    "title": "Dunes over the Rockaways",
-    "src": "self6967-e91ea78fs.jpg",
-    "url": "https://n3wyorkers.com/h/self6967"
-   },
+   "honorary": null,
    "avatar": ""
   },
   {
