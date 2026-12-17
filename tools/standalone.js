@@ -37,7 +37,7 @@ const HEAD = (title) => `<!doctype html>
 </head>
 <body>
 <!--
-  MARFA LIGHT (working title), v0.4. Michael Low (MLow). mlow.xyz
+  MARFA LIGHT (working title), v0.4. MLow. mlow.xyz
   Every token is a working clock for Marfa, Texas. Add ?hash=0x... (64 hex
   digits) to the address for a particular token; without one you get a random
   token each time. Keys: ? for all keys. P saves a still, G saves a GIF,

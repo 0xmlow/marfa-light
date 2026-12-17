@@ -8,7 +8,7 @@ OUT="${1:-marfa-light.js}"
 cat <<'HEAD'
 /*
   MARFA LIGHT // By MLow, V1
-  Michael Low (MLow). mlow.xyz
+  MLow. mlow.xyz
 
   Every token is a working clock for Marfa, Texas, 30.3095 N 104.0206 W.
   The hash picks one of 29 clocks and its variations, one of 22 places, the

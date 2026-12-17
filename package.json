@@ -4,7 +4,7 @@
   "description": "A long-form generative series by MLow. Every token is a working clock for Marfa, Texas, in 3D on three.js r124.",
   "private": true,
   "license": "SEE LICENSE IN LICENSE",
-  "author": "Michael Low (MLow) <https://mlow.xyz>",
+  "author": "MLow <https://mlow.xyz>",
   "scripts": {
     "build": "node tools/build.js",
     "traits": "node tools/features.js 2000",
