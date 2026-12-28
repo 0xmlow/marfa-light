@@ -405,6 +405,22 @@
 <footer>
   <div class="ticks-rule" aria-hidden="true"></div>
   <div class="wrap">
+    <form id="listForm" novalidate style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;width:100%">
+      <label for="listEmail" class="mono muted" style="flex:1 1 220px">Hear first about new work, shows and drops from MLow</label>
+      <input id="listEmail" name="email" type="text" inputmode="email" autocomplete="email" placeholder="you@example.com" required style="flex:1 1 220px;width:auto">
+      <button class="btn solid" type="submit">Sign up</button>
+      <span id="listMsg" class="mono muted" role="status" aria-live="polite" style="flex-basis:100%"></span>
+    </form>
+    <script>(function(){var f=document.getElementById("listForm"),e=document.getElementById("listEmail"),m=document.getElementById("listMsg"),b=f.querySelector("button");
+    f.addEventListener("submit",function(ev){ev.preventDefault();var v=(e.value||"").trim();
+      if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)){m.textContent="That email looks wrong. Try again.";e.focus();return;}
+      b.disabled=true;m.textContent="Adding you...";
+      fetch("https://n3wyorkers.com/api/submit",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({kind:"list",email:v,source:"marfalight",ref:""})})
+      .then(function(r){return r.json().catch(function(){return{ok:r.ok}})})
+      .then(function(d){if(d&&d.ok){m.textContent="You are on the list.";e.value="";e.disabled=true;}else{b.disabled=false;m.textContent="That did not go through. Try again in a minute.";}})
+      .catch(function(){b.disabled=false;m.textContent="That did not go through. Try again in a minute.";});});})();</script>
+  </div>
+  <div class="wrap">
     <span>MLow · <a href="https://x.com/degens">@degens</a></span>
     <span><a href="https://mlow.xyz">mlow.xyz</a> · <a href="https://mlow.nyc">mlow.nyc</a> · <a href="https://n3wyorkers.com">n3wyorkers.com</a> · <a href="https://superrare.com/Degens">SuperRare</a></span>
   </div>
