@@ -20,3 +20,10 @@ footer p { font: 400 13px/1.6 var(--mono); color: var(--muted); max-width: none;
 }
 .live-dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: #3F9D63; margin-right: 8px; vertical-align: 1px; animation: mbPulse 2s infinite; }
 .bar .mint-cta { font-size: 12.5px; padding: 10px 16px; }
+
+.cx-find { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin: 0 0 18px; }
+.cx-find label { font: 600 16px/1.2 var(--display); }
+.cx-find input { flex: 0 1 340px; min-width: 0; min-height: 46px; padding: 0 14px; font: 400 16px/1 var(--mono); color: inherit; background: transparent; border: 1px solid var(--line); border-radius: 6px; }
+.cx-find input:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+.cx-find span { font: 400 13px/1.4 var(--mono); color: var(--muted); }
+.cx-board > [hidden] { display: none; }
