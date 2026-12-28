@@ -19,7 +19,7 @@
 <link rel="stylesheet" href="../ui/kit.css?v=1">
 <link rel="stylesheet" href="../ui/collection.css?v=4">
 <link rel="stylesheet" href="../ui/fx.css?v=1">
-<link rel="stylesheet" href="holders.css?v=2">
+<link rel="stylesheet" href="holders.css?v=3">
 </head>
 <body>
 <header class="bar">
@@ -29,7 +29,7 @@
       <a href="../mint/">Mint</a><a href="../#collection">Collection</a><a href="./" class="on">Collectors</a><a href="../studio/">Studio</a><a href="../watch/">Watch &amp; TV</a><a href="../about/">About</a><a href="../#clocks">Clocks</a><a href="../arcade/">Arcade</a>
     </nav>
     <button type="button" class="burger" aria-expanded="false" aria-controls="links">Menu</button>
-    <a class="btn solid mint-cta" href="../mint/"><i class="live-dot"></i>Mint · <span data-count="left">42</span> left</a>
+    <a class="btn solid mint-cta" href="../mint/"><i class="live-dot"></i>Mint · <span data-count="left">13</span> left</a>
   </div>
 </header>
 
@@ -57,6 +57,11 @@
       <div><span class="eyebrow">Leaderboard</span><h2>Who holds which</h2></div>
       <p class="muted note">Ordered by pieces held, then by who collected first. A gold ring marks an honorary NEW YORKER, painted by MLow; each opens on <a href="https://n3wyorkers.com/honoraries" target="_blank" rel="noopener">n3wyorkers.com</a>. Every clock opens its live 3D view.</p>
     </div>
+    <form class="cx-find" id="find" role="search">
+      <label for="findq">Find yourself</label>
+      <input id="findq" type="search" placeholder="Name, ENS, @handle or 0x" autocomplete="off" spellcheck="false">
+      <span id="findn" role="status"></span>
+    </form>
     <ol class="cx-board" id="board"></ol>
   </section>
 
@@ -81,9 +86,27 @@
   import { wireGLB } from '../ui/marfa-live.js?v=4';
   wireGLB(document.querySelector('main'), '../');
   const $ = (id) => document.getElementById(id);
+  // find yourself: filters the leaderboard as you type; Enter goes to the closest match
+  let people = [];
+  const match = () => {
+    const v = $('findq').value.trim().toLowerCase().replace(/^@/, '');
+    let first = null, n = 0;
+    for (const h of people) {
+      const li = $('h-' + h.address); if (!li) continue;
+      const names = [h.name, h.ens, h.x, h.address].map((t) => String(t || '').toLowerCase().replace(/^@/, ''));
+      const hit = !v || names.some((t) => t.includes(v));
+      li.hidden = !hit;
+      if (hit && v) { n++; if (!first || names.includes(v)) first = li; }
+    }
+    $('findn').textContent = !v ? '' : n ? n + (n === 1 ? ' match' : ' matches') : 'Nobody here by that name yet';
+    return first;
+  };
+  $('findq').addEventListener('input', match);
+  $('find').addEventListener('submit', (e) => { e.preventDefault(); const li = match(); if (li) li.scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); });
   loadCollection({ base: '../', onUpdate(col) {
     renderDial($('dial'), col);
     renderBoard($('board'), col);
+    people = col.holders; match();
     renderWall($('wall'), col, { mintHref: 'mint/' });
     $('sMinted').textContent = col.supply + ' / ' + col.max;
     $('sMintedS').textContent = col.sale.sold + ' bought in the sale, ' + (col.supply - col.sale.sold) + ' placed by the artist';
