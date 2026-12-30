@@ -131,5 +131,11 @@ const data = {
   tokens, holders,
 };
 fs.mkdirSync(path.dirname(OUT), { recursive: true });
-fs.writeFileSync(OUT, JSON.stringify(data, null, 1));
+// "updated" only moves when something else did, so an unchanged run leaves the file (and git) alone.
+// Written beside and renamed, so a full disk cannot leave half a file.
+const body = d => JSON.stringify({ ...d, updated: '' });
+if (!fs.existsSync(OUT) || body(JSON.parse(fs.readFileSync(OUT, 'utf8'))) !== body(data)) {
+  fs.writeFileSync(OUT + '.tmp', JSON.stringify(data, null, 1));
+  fs.renameSync(OUT + '.tmp', OUT);
+}
 console.log(`${n} / ${max} minted, ${data.available} left, ${holders.length} holders, ${holders.filter(h => h.honorary).length} with an honorary portrait → ${path.relative(ROOT, OUT)}`);
