@@ -23,7 +23,7 @@ const CHAINS = { ethereum: 1, sepolia: 11155111 };
 const chain = arg('chain'), address = arg('address'), fromBlock = arg('from-block');
 const date = arg('date', '2026-10-06');
 if (!CHAINS[chain] || !/^0x[0-9a-fA-F]{40}$/.test(address || '') || !fromBlock) {
-  console.error('usage: node tools/thumbs.mjs --chain ethereum|sepolia --address 0x.. --from-block N [--date YYYY-MM-DD] [--ids 0,1] [--force] [--no-push]');
+  console.error('usage: node tools/thumbs.mjs --chain ethereum|sepolia --address 0x.. --from-block N [--date YYYY-MM-DD] [--ids 0,1] [--force] [--no-push] [--dry]');
   process.exit(1);
 }
 const chainId = CHAINS[chain];
@@ -89,12 +89,13 @@ if (arg('placeholders')) {
   console.log(`${held} placeholder(s) written`);
 }
 
-if (!flag('no-push') && (ids.length || held)) {
+if (!flag('no-push') && !flag('dry') && (ids.length || held)) {
   const git = (...a) => execFileSync('git', a, { cwd: ROOT, stdio: 'inherit' });
   git('add', outDir, path.join(ROOT, 'proposal-site/tokens/developing.gif'), ...(fs.existsSync(traitsFile) ? [traitsFile] : []));
   git('commit', '-q', '-m', `Token thumbnails: chain ${chainId}, ${ids.length} rendered, ${held} placeholder(s)`);
-  execFileSync('npm', ['run', 'publish:site'], { cwd: ROOT, stdio: 'inherit' });
+  execFileSync('npm', ['run', process.env.CI ? 'publish:cloud' : 'publish:site'], { cwd: ROOT, stdio: 'inherit' });
 }
+if (flag('dry')) { console.log('dry run: nothing published'); process.exit(0); }
 if (ids.length && Object.keys(traits).length) {
   console.log('traits → ABX resolver');
   abx('add', address, '--remote', 'abx', '--from-block', String(fromBlock), '--attributes', traitsFile);

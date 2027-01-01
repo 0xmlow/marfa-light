@@ -23,6 +23,7 @@
     "proposal:serve": "python3 -m http.server 8318 --directory proposal-site",
     "package": "node tools/package.js",
     "publish:site": "sh tools/publish-site.sh",
+    "publish:cloud": "bash tools/publish-cloud.sh",
     "thumbs": "node tools/thumbs.mjs",
     "deploy:cf": "wrangler pages deploy proposal-site --project-name marfa-light --branch main --commit-dirty=true",
     "watch:pack": "node tools/watch-pack.mjs",

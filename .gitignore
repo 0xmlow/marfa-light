@@ -1,6 +1,7 @@
 # Allow-list: only what is named below is published.
 /*
 !/.gitignore
+!/.github/
 !/README.md
 !/LICENSE
 !/package.json
@@ -18,8 +19,6 @@
 .DS_Store
 *.log
 tools/blender/out/
-# local OpenSea refresh progress (each clone keeps its own)
-/thumbs/opensea-*.json
 
 # watch app day packs: rendered, ~10 MB a token (tools/watch-pack.mjs)
 watch-app/MarfaLight/Frames/ml-*
