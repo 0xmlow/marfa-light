@@ -19,6 +19,10 @@ else
   gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" --jq .status
 fi
 if [ "$(git ls-remote origin refs/published/cloudflare | cut -f1)" != "$commit" ]; then
-  npm run -s deploy:cf
+  # this log is public and wrangler prints the account's name, email and id when it fails: show only the error code
+  out=$(mktemp)
+  if npm run -s deploy:cf > "$out" 2>&1; then echo "Cloudflare: published"
+  else echo "::error::Cloudflare refused the publish ($(grep -oE 'code: [0-9]+' "$out" | sort -u | tr '\n' ' '))"; rm -f "$out"; exit 1; fi
+  rm -f "$out"
   git push -f origin "$commit:refs/published/cloudflare"
 fi
